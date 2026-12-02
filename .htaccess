@@ -1,0 +1,40 @@
+# Bảo mật và bộ nhớ đệm cho hosting Apache/LiteSpeed
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset utf-8
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.tiktok.com https://*.tiktok.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), autoplay=(self \"https://www.tiktok.com\"), fullscreen=(self \"https://www.tiktok.com\"), encrypted-media=(self \"https://www.tiktok.com\"), picture-in-picture=(self \"https://www.tiktok.com\"), clipboard-write=(self \"https://www.tiktok.com\"), web-share=(self \"https://www.tiktok.com\"), accelerometer=(self \"https://www.tiktok.com\"), gyroscope=(self \"https://www.tiktok.com\")"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+</IfModule>
+
+# Chặn mở trực tiếp file cấu hình, file chung và dữ liệu
+<FilesMatch "^(cau-hinh|_chung)\.php$|\.(jsonl|json|md|py|sh|bak)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/du-lieu(/|$)
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType audio/mpeg "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+# Luôn dùng https
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

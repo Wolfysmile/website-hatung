@@ -50,12 +50,27 @@
       var note = document.getElementById('cf-note'), first = null;
       fields.forEach(function (f) { if (!check(f) && !first) first = f; });
       if (first) { note.textContent = ''; first.focus(); return; }
-      var to = form.getAttribute('data-email');
-      var subject = (EN ? 'Project enquiry from ' : 'Liên hệ hợp tác từ ') + form.name.value;
-      var body = form.message.value + '\n\n' + form.name.value + ' · ' + form.email.value;
-      body += '\n\n' + (EN ? 'Consent: I agree to the privacy notice (' : 'Đồng ý: tôi đồng ý với chính sách bảo mật (') + location.origin + location.pathname.replace(/[^/]*$/, '') + 'bao-mat.html, ' + new Date().toISOString().slice(0, 10) + ').';
-      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      note.textContent = (EN ? 'If your email app did not open, write directly to ' : 'Nếu ứng dụng email chưa mở, hãy gửi trực tiếp tới ') + to + '.';
+      var to = form.getAttribute('data-email'), btn = form.querySelector('button[type=submit]'), el = form.elements;
+      el['lang'].value = EN ? 'en' : 'vi';
+      el['page'].value = location.pathname;
+      var fail = function (msg) { note.textContent = msg || ((EN ? 'Could not send. Please email me directly at ' : 'Chưa gửi được. Bạn gửi email trực tiếp tới ') + to + '.'); };
+      // Local preview has no server: open the visitor's email app instead
+      if (location.protocol.indexOf('http') !== 0 || !window.fetch) {
+        var subject = (EN ? 'Project enquiry from ' : 'Liên hệ hợp tác từ ') + el['name'].value;
+        var body = el['message'].value + '\n\n' + el['name'].value + ' · ' + el['email'].value + '\n\n' + el['consent_text'].value;
+        location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        note.textContent = (EN ? 'If your email app did not open, write directly to ' : 'Nếu ứng dụng email chưa mở, hãy gửi trực tiếp tới ') + to + '.';
+        return;
+      }
+      btn.disabled = true; note.textContent = EN ? 'Sending…' : 'Đang gửi…';
+      fetch(form.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: new URLSearchParams(new FormData(form)).toString(), credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (!d.ok) return fail(d.message);
+          form.reset(); fields.forEach(function (f) { f.removeAttribute('aria-invalid'); });
+          note.textContent = d.message;
+        }, function () { fail(); })
+        .then(function () { btn.disabled = false; });
     });
   }
 

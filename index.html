@@ -10,9 +10,7 @@
 <meta property="og:title" content="Hà Tùng · Business, Creativity, Technology">
 <meta property="og:description" content="Hà Tùng biến ý tưởng thành sản phẩm có giá trị thực tiễn: thương hiệu, nội dung, công nghệ và âm nhạc.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -104,7 +102,12 @@
         <div class="contact-line"><span class="k">Facebook</span><a class="v" href="https://www.facebook.com/HaTungSMSTUDIO" target="_blank" rel="noopener">HaTungSMSTUDIO</a></div>
       </div>
     </div>
-    <form class="form" id="contact-form" data-email="hatung.speaker@gmail.com" action="mailto:hatung.speaker@gmail.com" method="post" enctype="text/plain">
+    <form class="form" id="contact-form" data-email="hatung.speaker@gmail.com" action="lien-he.php" method="post">
+      <input type="hidden" name="consent_text" value="Tôi đồng ý để Hà Tùng dùng tên, email và lời nhắn trên để trả lời tôi, theo chính sách bảo mật.">
+      <input type="hidden" name="consent_version" value="Chính sách 02/12/2026">
+      <input type="hidden" name="lang" value="vi">
+      <input type="hidden" name="page" value="">
+      <p class="hp" aria-hidden="true"><label>Bỏ trống ô này <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="cf-name">Tên của bạn</label><input id="cf-name" name="name" autocomplete="name" maxlength="100" aria-describedby="cf-name-err" data-msg="Vui lòng nhập tên của bạn." required><p class="field-error" id="cf-name-err"></p></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cf-email-err" data-msg="Email chưa đúng, ví dụ: ten@gmail.com." required><p class="field-error" id="cf-email-err"></p></div>
       <div class="field"><label for="cf-msg">Bạn đang cần gì?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-err" data-msg="Hãy viết vài dòng về dự án của bạn." required></textarea><p class="field-error" id="cf-msg-err"></p></div>

@@ -16,3 +16,7 @@ Website cá nhân của Hà Tùng: giới thiệu, dự án, âm nhạc và vide
 
 ## Xem thử trên máy
 Mở `index.html` bằng trình duyệt, hoặc chạy `python3 -m http.server` trong thư mục này rồi vào http://localhost:8000.
+
+## Hosting iNET (Việt Nam)
+
+Form liên hệ chạy bằng PHP (`lien-he.php`), lưu lời nhắn + bằng chứng đồng ý trên máy chủ, xem tại `quan-tri.php`. Đặt mật khẩu trong `cau-hinh.php` trước khi dùng. Hướng dẫn chi tiết: HUONG-DAN-TAI-LEN-INET.md.
