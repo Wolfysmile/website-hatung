@@ -29,6 +29,12 @@ if ($logged && $_SERVER['REQUEST_METHOD'] === 'POST') {
     check_token();
     $act = $_POST['act'] ?? '';
     if ($act === 'logout') { session_destroy(); header('Location: quan-tri.php'); exit; }
+    if ($act === 'test-mail') {
+        require __DIR__ . '/_gui-thu.php';
+        $ok = send_notice($CFG, 'Thư thử từ website', 'Nếu bạn đọc được thư này thì thư báo lời nhắn mới đã hoạt động.', $err);
+        $_SESSION['flash'] = $ok ? ['ok', 'Đã gửi thư thử tới ' . $CFG['notify_email'] . '. Kiểm tra cả thư mục Spam.'] : ['err', 'Chưa gửi được: ' . $err];
+        header('Location: quan-tri.php'); exit;
+    }
     if ($act === 'delete' && preg_match('/^[a-f0-9]{16}$/', $_POST['id'] ?? '')) {
         $id = $_POST['id'];
         rewrite_entries(function ($es) use ($id) { return array_values(array_filter($es, function ($e) use ($id) { return ($e['id'] ?? '') !== $id; })); });
@@ -77,9 +83,12 @@ button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:0
 <?php else: ?>
   <h1>Lời nhắn (<?= count($entries) ?>)</h1>
   <p>Lưu tại máy chủ này. Lời nhắn cũ hơn <?= (int)$CFG['keep_days'] ?> ngày tự xóa.</p>
+  <?php if (!empty($_SESSION['flash'])): [$k, $m] = $_SESSION['flash']; unset($_SESSION['flash']); ?><p class="<?= $k === 'ok' ? 'ok' : 'err' ?>"><?= h($m) ?></p><?php endif; ?>
+  <?php $tb = is_file(data_dir() . '/thu-bao.json') ? json_decode((string)file_get_contents(data_dir() . '/thu-bao.json'), true) : null; if ($tb && empty($tb['ok'])): ?><p class="err">Thư báo gần nhất (<?= h($tb['luc'] ?? '') ?>) chưa gửi được: <?= h($tb['loi'] ?? '') ?></p><?php endif; ?>
   <?php if (isset($_GET['da-xoa'])): ?><p class="ok">Đã xóa vĩnh viễn 1 lời nhắn.</p><?php endif; ?>
   <div class="row">
     <a class="btn" href="quan-tri.php?tai=csv">Tải CSV (mở bằng Excel)</a>
+    <form method="post"><input type="hidden" name="csrf" value="<?= h(token()) ?>"><input type="hidden" name="act" value="test-mail"><button class="ghost" type="submit">Gửi thư thử</button></form>
     <form method="post"><input type="hidden" name="csrf" value="<?= h(token()) ?>"><input type="hidden" name="act" value="logout"><button class="ghost" type="submit">Đăng xuất</button></form>
   </div>
   <?php if (!$entries): ?><p>Chưa có lời nhắn nào.</p><?php endif; ?>

@@ -37,6 +37,20 @@ Hosting đang cài sẵn WordPress. Website mới là HTML tĩnh nên **không c
 2. Thấy dòng "Đã gửi. Tôi sẽ phản hồi trong vòng 24 giờ." là thành công.
 3. Mở https://hatung.id.vn/quan-tri.php, nhập mật khẩu ở Bước 3, thấy lời nhắn vừa gửi.
 
+## Thư báo "có lời nhắn mới" gửi qua hộp thư OxMail
+
+Hàm gửi thư mặc định của hosting hay bị Gmail chặn hoặc cho vào Spam. Cách chắc chắn là gửi qua hộp thư OxMail @hatung.id.vn.
+
+1. **Bật DNS cho email**: trong trang quản lý OxMail của iNET, tìm phần cấu hình/kiểm tra DNS. Thêm đủ các bản ghi nó yêu cầu (thường là **MX**, **SPF** dạng TXT, **DKIM** dạng TXT) vào bản ghi tên miền hatung.id.vn.
+2. **Lấy thông số SMTP** của OxMail (máy chủ gửi thư, cổng 465 SSL hoặc 587 TLS) trong phần hướng dẫn kết nối ứng dụng email của iNET.
+3. Mở `cau-hinh.php`, điền:
+   - `smtp_host`: máy chủ gửi thư, ví dụ `'mail.hatung.id.vn'`
+   - `smtp_port` và `smtp_secure`: `465` với `'ssl'`, hoặc `587` với `'tls'`
+   - `smtp_user`: địa chỉ hộp thư đầy đủ, ví dụ `'lienhe@hatung.id.vn'`
+   - `smtp_pass`: mật khẩu hộp thư đó
+   - `notify_email`: nơi nhận thư báo (Gmail hoặc chính hộp OxMail)
+4. Vào `quan-tri.php`, bấm **Gửi thư thử**. Trang sẽ báo gửi được hay lỗi gì (sai mật khẩu, sai cổng…). Kiểm tra cả thư mục Spam.
+
 ## Dùng hằng ngày
 
 - **Xem lời nhắn**: https://hatung.id.vn/quan-tri.php

@@ -85,12 +85,8 @@ try {
 }
 
 // Notification without any personal data, so nothing about the visitor leaves this server
-$to = trim((string)$CFG['notify_email']);
-if ($to !== '' && filter_var($to, FILTER_VALIDATE_EMAIL)) {
-    $site = preg_replace('/[^a-z0-9.\-]/i', '', $host) ?: 'website';
-    $subject = '=?UTF-8?B?' . base64_encode('Có lời nhắn mới trên ' . $site) . '?=';
-    $body = "Có 1 lời nhắn mới lúc " . date('H:i d/m/Y') . ".\r\nXem tại: https://$site/quan-tri.php\r\n\r\nThư này không chứa thông tin của khách; nội dung chỉ lưu trên máy chủ.";
-    @mail($to, $subject, $body, "Content-Type: text/plain; charset=UTF-8\r\nFrom: no-reply@$site");
-}
+require __DIR__ . '/_gui-thu.php';
+$site = preg_replace('/[^a-z0-9.\-]/i', '', $host) ?: 'website';
+send_notice($CFG, 'Có lời nhắn mới trên ' . $site, "Có 1 lời nhắn mới lúc " . date('H:i d/m/Y') . ".\r\nXem tại: https://$site/quan-tri.php\r\n\r\nThư này không chứa thông tin của khách; nội dung chỉ lưu trên máy chủ.");
 
 reply(200, true, 'Đã gửi. Tôi sẽ phản hồi trong vòng 24 giờ.', 'Sent. I will reply within 24 hours.');
