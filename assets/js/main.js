@@ -50,27 +50,12 @@
       var note = document.getElementById('cf-note'), first = null;
       fields.forEach(function (f) { if (!check(f) && !first) first = f; });
       if (first) { note.textContent = ''; first.focus(); return; }
-      var to = form.getAttribute('data-email'), btn = form.querySelector('button[type=submit]'), el = form.elements;
-      el['consent_at'].value = new Date().toISOString();
-      el['lang'].value = EN ? 'en' : 'vi';
-      el['page'].value = location.pathname;
-      var mailto = function () {
-        var subject = (EN ? 'Project enquiry from ' : 'Liên hệ hợp tác từ ') + el['name'].value;
-        var body = el['message'].value + '\n\n' + el['name'].value + ' · ' + el['email'].value + '\n\n' + el['consent_text'].value + ' (' + el['consent_at'].value + ')';
-        location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        note.textContent = (EN ? 'If your email app did not open, write directly to ' : 'Nếu ứng dụng email chưa mở, hãy gửi trực tiếp tới ') + to + '.';
-      };
-      // Netlify Forms keeps each message with its time and consent fields; anywhere else (local preview) fall back to the email app
-      if (location.protocol.indexOf('http') !== 0 || !window.fetch) { mailto(); return; }
-      btn.disabled = true; note.textContent = EN ? 'Sending…' : 'Đang gửi…';
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          form.reset(); fields.forEach(function (f) { f.removeAttribute('aria-invalid'); });
-          note.textContent = EN ? 'Sent. I will reply within 24 hours.' : 'Đã gửi. Tôi sẽ phản hồi trong vòng 24 giờ.';
-        })
-        .catch(mailto)
-        .then(function () { btn.disabled = false; });
+      var to = form.getAttribute('data-email');
+      var subject = (EN ? 'Project enquiry from ' : 'Liên hệ hợp tác từ ') + form.name.value;
+      var body = form.message.value + '\n\n' + form.name.value + ' · ' + form.email.value;
+      body += '\n\n' + (EN ? 'Consent: I agree to the privacy notice (' : 'Đồng ý: tôi đồng ý với chính sách bảo mật (') + location.origin + location.pathname.replace(/[^/]*$/, '') + 'bao-mat.html, ' + new Date().toISOString().slice(0, 10) + ').';
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      note.textContent = (EN ? 'If your email app did not open, write directly to ' : 'Nếu ứng dụng email chưa mở, hãy gửi trực tiếp tới ') + to + '.';
     });
   }
 
