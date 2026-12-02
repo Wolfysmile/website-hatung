@@ -542,3 +542,4 @@ a, button, .track { cursor: pointer; }
 .policy-item p { margin-top: 10px; color: var(--muted); max-width: 46ch; }
 .policy-item a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .policy-note { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.hp { display: none !important; }
