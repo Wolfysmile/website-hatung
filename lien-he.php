@@ -48,7 +48,7 @@ $email = $clean('email', 254);
 $phone = $clean('phone', 20);
 $message = $clean('message', 1500);
 $consent = $clean('consent', 10);
-$consentText = $clean('consent_text', 300);
+$consentText = $clean('consent_text', 1000);
 $consentVersion = $clean('consent_version', 60);
 $page = $clean('page', 200);
 
