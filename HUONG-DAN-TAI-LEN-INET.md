@@ -5,7 +5,7 @@ Lời nhắn và bằng chứng đồng ý được lưu **ngay trên hosting iN
 
 ## Trước khi bắt đầu
 
-- **Hồ sơ tên miền**: iNET đang báo cần hoàn tất hồ sơ VNNIC trước **12/12/2026**, nếu không tên miền bị tạm ngưng. Chủ thể tên miền đang là *Nguyễn Hoàng Đạt*, bạn nên kiểm tra lại cho đúng người.
+- **Gói đang "Dùng thử"**: hosting và email đang ở trạng thái dùng thử. Nhớ thanh toán/kích hoạt chính thức trước khi hết hạn dùng thử, để website và lời nhắn không bị xóa.
 - **SSL (https)**: trong trang quản lý hosting, bật SSL miễn phí (Let's Encrypt) cho hatung.id.vn. Website tự chuyển sang https, nên **phải bật SSL trước**, nếu không trang sẽ không mở được.
 - **PHP**: chọn PHP 8.1 trở lên (mục PHP selector / Select PHP Version).
 
@@ -29,7 +29,7 @@ Hosting đang cài sẵn WordPress. Website mới là HTML tĩnh nên **không c
 
 1. Trong `public_html`, chuột phải `cau-hinh.php`, chọn **Edit**.
 2. Đổi `DOI-MAT-KHAU-NAY` thành mật khẩu của bạn (**ít nhất 12 ký tự**), bấm **Save**.
-3. Dòng `notify_email` là email nhận thư báo "có lời nhắn mới". Thư báo **không chứa** thông tin khách. Để trống `''` nếu không muốn nhận.
+3. Dòng `notify_email` là email nhận thư báo. Nên đổi sang hộp thư OxMail của iNET (đuôi @hatung.id.vn) để cả thư báo cũng nằm ở Việt Nam "có lời nhắn mới". Thư báo **không chứa** thông tin khách. Để trống `''` nếu không muốn nhận.
 
 ## Bước 4. Gửi thử
 
