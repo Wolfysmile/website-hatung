@@ -680,3 +680,8 @@ a, button, .track { cursor: pointer; }
 .policy-item a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .policy-note { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .hp { display: none !important; }
+.policy-item p + p { margin-top: 8px; }
+.policy-item ul, .policy-item ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); max-width: 46ch; display: grid; gap: 6px; }
+.policy-item li::marker { color: var(--accent); }
+.policy-item b { color: var(--fg); font-weight: 600; }
+.policy-item ul + p { margin-top: 10px; }
