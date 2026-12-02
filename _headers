@@ -1,0 +1,17 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.tiktok.com https://*.tiktok.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), autoplay=(self "https://www.tiktok.com"), fullscreen=(self "https://www.tiktok.com"), encrypted-media=(self "https://www.tiktok.com"), picture-in-picture=(self "https://www.tiktok.com"), clipboard-write=(self "https://www.tiktok.com"), web-share=(self "https://www.tiktok.com"), accelerometer=(self "https://www.tiktok.com"), gyroscope=(self "https://www.tiktok.com")
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+/assets/img/*
+  Cache-Control: public, max-age=604800
+  Cross-Origin-Resource-Policy: same-origin
+
+/assets/audio/*
+  Cache-Control: public, max-age=604800
+  Cross-Origin-Resource-Policy: same-origin
