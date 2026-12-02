@@ -31,6 +31,7 @@
   // Contact form: opens the visitor's email app with the message filled in
   var form = document.getElementById('contact-form');
   var fields = form ? Array.prototype.slice.call(form.querySelectorAll('[data-msg]')) : [];
+  if (form) form.noValidate = true; // the browser checks required fields only when JS is off
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function check(f) {
     var v = f.value.trim(), ok = v !== '' && f.checkValidity() && (f.type !== 'email' || EMAIL_RE.test(v));
@@ -40,6 +41,7 @@
   }
   fields.forEach(function (f) {
     f.addEventListener('blur', function () { if (f.value) check(f); });
+    if (f.type === 'checkbox') f.addEventListener('change', function () { check(f); });
     f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') check(f); });
   });
   if (form) {
@@ -51,6 +53,7 @@
       var to = form.getAttribute('data-email');
       var subject = (EN ? 'Project enquiry from ' : 'Liên hệ hợp tác từ ') + form.name.value;
       var body = form.message.value + '\n\n' + form.name.value + ' · ' + form.email.value;
+      body += '\n\n' + (EN ? 'Consent: I agree to the privacy notice (' : 'Đồng ý: tôi đồng ý với chính sách bảo mật (') + location.origin + location.pathname.replace(/[^/]*$/, '') + 'bao-mat.html, ' + new Date().toISOString().slice(0, 10) + ').';
       location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       note.textContent = (EN ? 'If your email app did not open, write directly to ' : 'Nếu ứng dụng email chưa mở, hãy gửi trực tiếp tới ') + to + '.';
     });

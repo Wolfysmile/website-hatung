@@ -104,10 +104,11 @@
         <div class="contact-line"><span class="k">Facebook</span><a class="v" href="https://www.facebook.com/HaTungSMSTUDIO" target="_blank" rel="noopener">HaTungSMSTUDIO</a></div>
       </div>
     </div>
-    <form class="form" id="contact-form" data-email="hatung.speaker@gmail.com" action="mailto:hatung.speaker@gmail.com" method="post" enctype="text/plain" novalidate>
+    <form class="form" id="contact-form" data-email="hatung.speaker@gmail.com" action="mailto:hatung.speaker@gmail.com" method="post" enctype="text/plain">
       <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" maxlength="100" aria-describedby="cf-name-err" data-msg="Please enter your name." required><p class="field-error" id="cf-name-err"></p></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cf-email-err" data-msg="That email doesn't look right, e.g. name@gmail.com." required><p class="field-error" id="cf-email-err"></p></div>
       <div class="field"><label for="cf-msg">What do you need?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-err" data-msg="Write a few lines about your project." required></textarea><p class="field-error" id="cf-msg-err"></p></div>
+      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Please agree so I can use these details to reply." required><span>I agree that Hà Tùng may use my name, email and message above to reply to me, as set out in the <a href="bao-mat.html">privacy notice</a>.</span></label><p class="field-error" id="cf-consent-err"></p></div>
       <button class="btn btn-invert" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
       <p class="form-note" id="cf-note" aria-live="polite"></p>
     </form>
@@ -117,6 +118,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Hà Tùng. Business • Creativity • Technology.</span>
+    <a href="bao-mat.html">Privacy notice</a>
   </div>
 </footer>
 <script src="../assets/js/main.js"></script>
