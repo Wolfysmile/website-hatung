@@ -29,7 +29,7 @@ Hosting đang cài sẵn WordPress. Website mới là HTML tĩnh nên **không c
 
 1. Trong `public_html`, chuột phải `cau-hinh.php`, chọn **Edit**.
 2. Đổi `DOI-MAT-KHAU-NAY` thành mật khẩu của bạn (**ít nhất 12 ký tự**), bấm **Save**.
-3. Dòng `notify_email` là email nhận thư báo. Nên đổi sang hộp thư OxMail của iNET (đuôi @hatung.id.vn) để cả thư báo cũng nằm ở Việt Nam "có lời nhắn mới". Thư báo **không chứa** thông tin khách. Để trống `''` nếu không muốn nhận.
+3. Dòng `notify_email` là email nhận thư báo "có lời nhắn mới". Thư báo **không chứa** thông tin khách. Nên đổi sang hộp thư OxMail của iNET (đuôi @hatung.id.vn) để cả thư báo cũng nằm ở Việt Nam. Để trống `''` nếu không muốn nhận.
 
 ## Bước 4. Gửi thử
 
