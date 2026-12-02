@@ -97,21 +97,22 @@
       <h2>Cùng tạo ra điều đáng giá.</h2>
       <p class="lead">Kể tôi nghe về dự án của bạn. Tôi sẽ phản hồi trong vòng 24 giờ.</p>
       <div class="contact-lines">
-        <div class="contact-line"><span class="k">Email</span><a class="v" href="mailto:hatung.speaker@gmail.com">hatung.speaker@gmail.com</a><button class="copy-btn" type="button" data-copy="hatung.speaker@gmail.com">Sao chép</button></div>
+        <div class="contact-line"><span class="k">Email</span><a class="v" href="mailto:contact@hatung.id.vn">contact@hatung.id.vn</a><button class="copy-btn" type="button" data-copy="contact@hatung.id.vn">Sao chép</button></div>
         <div class="contact-line"><span class="k">Điện thoại</span><a class="v" href="tel:0961072998">0961.072.998</a><button class="copy-btn" type="button" data-copy="0961.072.998">Sao chép</button></div>
         <div class="contact-line"><span class="k">Facebook</span><a class="v" href="https://www.facebook.com/HaTungSMSTUDIO" target="_blank" rel="noopener">HaTungSMSTUDIO</a></div>
       </div>
     </div>
-    <form class="form" id="contact-form" data-email="hatung.speaker@gmail.com" action="lien-he.php" method="post">
-      <input type="hidden" name="consent_text" value="Tôi đồng ý để Hà Tùng dùng tên, email và lời nhắn trên để trả lời tôi, theo chính sách bảo mật.">
-      <input type="hidden" name="consent_version" value="Chính sách 02/12/2026">
+    <form class="form" id="contact-form" data-email="contact@hatung.id.vn" action="lien-he.php" method="post">
+      <input type="hidden" name="consent_text" value="Tôi đồng ý để Hà Tùng dùng tên, email, số điện thoại (nếu có) và lời nhắn trên để trả lời tôi, theo chính sách bảo mật.">
+      <input type="hidden" name="consent_version" value="Chính sách 02/12/2026, bản 2">
       <input type="hidden" name="lang" value="vi">
       <input type="hidden" name="page" value="">
       <p class="hp" aria-hidden="true"><label>Bỏ trống ô này <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="cf-name">Tên của bạn</label><input id="cf-name" name="name" autocomplete="name" maxlength="100" aria-describedby="cf-name-err" data-msg="Vui lòng nhập tên của bạn." required><p class="field-error" id="cf-name-err"></p></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cf-email-err" data-msg="Email chưa đúng, ví dụ: ten@gmail.com." required><p class="field-error" id="cf-email-err"></p></div>
+      <div class="field"><label for="cf-phone">Số điện thoại (không bắt buộc)</label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="cf-phone-err" data-msg="Số điện thoại chưa đúng, ví dụ: 0912 345 678." data-optional><p class="field-error" id="cf-phone-err"></p></div>
       <div class="field"><label for="cf-msg">Bạn đang cần gì?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-err" data-msg="Hãy viết vài dòng về dự án của bạn." required></textarea><p class="field-error" id="cf-msg-err"></p></div>
-      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Bạn cần đồng ý để tôi dùng thông tin này trả lời bạn." required><span>Tôi đồng ý để Hà Tùng dùng tên, email và lời nhắn trên để trả lời tôi, theo <a href="bao-mat.html">chính sách bảo mật</a>.</span></label><p class="field-error" id="cf-consent-err"></p></div>
+      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Bạn cần đồng ý để tôi dùng thông tin này trả lời bạn." required><span>Tôi đồng ý để Hà Tùng dùng tên, email, số điện thoại (nếu có) và lời nhắn trên để trả lời tôi, theo <a href="bao-mat.html">chính sách bảo mật</a>.</span></label><p class="field-error" id="cf-consent-err"></p></div>
       <button class="btn btn-invert" type="submit">Gửi lời nhắn <span class="arrow" aria-hidden="true">→</span></button>
       <p class="form-note" id="cf-note" aria-live="polite"></p>
     </form>

@@ -45,6 +45,7 @@ if ($clean('website', 200) !== '') reply(200, true, 'Đã gửi. Tôi sẽ phả
 
 $name = $clean('name', 100);
 $email = $clean('email', 254);
+$phone = $clean('phone', 20);
 $message = $clean('message', 1500);
 $consent = $clean('consent', 10);
 $consentText = $clean('consent_text', 300);
@@ -53,6 +54,10 @@ $page = $clean('page', 200);
 
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     reply(422, false, 'Vui lòng điền đủ tên, email đúng và lời nhắn.', 'Please fill in your name, a valid email and a message.');
+}
+$digits = preg_replace('/\D/', '', $phone);
+if ($phone !== '' && (!preg_match('/^\+?[\d\s().-]+$/', $phone) || strlen($digits) < 9 || strlen($digits) > 15)) {
+    reply(422, false, 'Số điện thoại chưa đúng, ví dụ: 0912 345 678.', 'That phone number does not look right.');
 }
 if ($consent !== 'yes' || $consentText === '') {
     reply(422, false, 'Bạn cần đồng ý với chính sách bảo mật để gửi.', 'Please agree to the privacy notice to send.');
@@ -67,6 +72,7 @@ $entry = [
     'thoi_gian' => date('Y-m-d H:i:s P'),
     'ten' => $name,
     'email' => $email,
+    'so_dien_thoai' => $phone,
     'loi_nhan' => $message,
     'dong_y' => 'có',
     'cau_dong_y' => $consentText,

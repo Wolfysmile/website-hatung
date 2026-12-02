@@ -33,8 +33,9 @@
   var fields = form ? Array.prototype.slice.call(form.querySelectorAll('[data-msg]')) : [];
   if (form) form.noValidate = true; // the browser checks required fields only when JS is off
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_OK = function (v) { var d = v.replace(/\D/g, ''); return /^\+?[\d\s().-]+$/.test(v) && d.length >= 9 && d.length <= 15; };
   function check(f) {
-    var v = f.value.trim(), ok = v !== '' && f.checkValidity() && (f.type !== 'email' || EMAIL_RE.test(v));
+    var v = f.value.trim(), ok = (v === '' && f.hasAttribute('data-optional')) || (v !== '' && f.checkValidity() && (f.type !== 'email' || EMAIL_RE.test(v)) && (f.type !== 'tel' || PHONE_OK(v)));
     var err = document.getElementById(f.getAttribute('aria-describedby'));
     f.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (err) err.textContent = ok ? '' : f.getAttribute('data-msg');
     return ok;
@@ -57,7 +58,7 @@
       // Local preview has no server: open the visitor's email app instead
       if (location.protocol.indexOf('http') !== 0 || !window.fetch) {
         var subject = (EN ? 'Project enquiry from ' : 'Liên hệ hợp tác từ ') + el['name'].value;
-        var body = el['message'].value + '\n\n' + el['name'].value + ' · ' + el['email'].value + '\n\n' + el['consent_text'].value;
+        var body = el['message'].value + '\n\n' + el['name'].value + ' · ' + el['email'].value + (el['phone'].value ? ' · ' + el['phone'].value : '') + '\n\n' + el['consent_text'].value;
         location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         note.textContent = (EN ? 'If your email app did not open, write directly to ' : 'Nếu ứng dụng email chưa mở, hãy gửi trực tiếp tới ') + to + '.';
         return;

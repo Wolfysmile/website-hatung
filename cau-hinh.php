@@ -9,14 +9,14 @@ return [
 
     // Email nhận thông báo "có lời nhắn mới". Thư báo KHÔNG chứa tên, email hay nội dung của khách.
     // Để trống '' nếu không muốn nhận thư báo.
-    'notify_email' => 'hatung.speaker@gmail.com',
+    'notify_email' => 'contact@hatung.id.vn',
 
     // SỬA: hộp thư dùng để GỬI thư báo (hộp thư OxMail @hatung.id.vn của iNET).
     // Lấy thông số SMTP trong phần cài đặt/hướng dẫn kết nối của OxMail. Để trống smtp_host thì dùng mail() của hosting.
     'smtp_host'   => '',          // ví dụ: 'mail.hatung.id.vn'
     'smtp_port'   => 465,         // 465 đi với 'ssl', 587 đi với 'tls'
     'smtp_secure' => 'ssl',       // 'ssl' hoặc 'tls'
-    'smtp_user'   => '',          // địa chỉ hộp thư đầy đủ, ví dụ: 'lienhe@hatung.id.vn'
+    'smtp_user'   => '',          // địa chỉ hộp thư đầy đủ, ví dụ: 'contact@hatung.id.vn'
     'smtp_pass'   => '',          // mật khẩu hộp thư đó
 
     // Lời nhắn cũ hơn số ngày này sẽ tự xóa (chính sách ghi tối đa 2 năm).

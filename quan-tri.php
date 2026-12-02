@@ -43,7 +43,7 @@ if ($logged && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $entries = $logged ? array_reverse(read_entries()) : [];
-$cols = ['thoi_gian' => 'Thời gian', 'ten' => 'Tên', 'email' => 'Email', 'loi_nhan' => 'Lời nhắn', 'dong_y' => 'Đồng ý', 'cau_dong_y' => 'Câu đồng ý', 'phien_ban_chinh_sach' => 'Phiên bản chính sách', 'ngon_ngu' => 'Ngôn ngữ', 'trang' => 'Trang', 'ip' => 'IP', 'trinh_duyet' => 'Trình duyệt', 'id' => 'Mã'];
+$cols = ['thoi_gian' => 'Thời gian', 'ten' => 'Tên', 'email' => 'Email', 'so_dien_thoai' => 'Số điện thoại', 'loi_nhan' => 'Lời nhắn', 'dong_y' => 'Đồng ý', 'cau_dong_y' => 'Câu đồng ý', 'phien_ban_chinh_sach' => 'Phiên bản chính sách', 'ngon_ngu' => 'Ngôn ngữ', 'trang' => 'Trang', 'ip' => 'IP', 'trinh_duyet' => 'Trình duyệt', 'id' => 'Mã'];
 
 if ($logged && ($_GET['tai'] ?? '') === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
@@ -95,6 +95,7 @@ button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:0
   <?php foreach ($entries as $e): ?>
   <article class="card">
     <h2><?= h($e['ten'] ?? '') ?> · <a style="color:var(--a)" href="mailto:<?= h($e['email'] ?? '') ?>"><?= h($e['email'] ?? '') ?></a></h2>
+    <?php if (!empty($e['so_dien_thoai'])): ?><div><a style="color:var(--a)" href="tel:<?= h(preg_replace('/[^\d+]/', '', $e['so_dien_thoai'])) ?>"><?= h($e['so_dien_thoai']) ?></a></div><?php endif; ?>
     <div class="meta"><?= h($e['thoi_gian'] ?? '') ?></div>
     <div class="msg"><?= h($e['loi_nhan'] ?? '') ?></div>
     <details><summary>Bằng chứng đồng ý</summary><dl>
