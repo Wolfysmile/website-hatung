@@ -701,3 +701,7 @@ a, button, .track { cursor: pointer; }
 .policy-template summary::after { content: "+"; color: var(--accent); font-size: 20px; font-weight: 500; }
 .policy-template[open] summary::after { content: "−"; }
 .field-hint { margin: 0; font-size: 13px; color: var(--invert-muted); }
+
+/* Nhóm dự án: quản lý (AM) và tự thực hiện */
+.case-groups { display: grid; gap: clamp(96px, 12vw, 160px); }
+.case h3 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.02em; line-height: 1.1; }
