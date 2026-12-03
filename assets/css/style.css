@@ -700,3 +700,4 @@ a, button, .track { cursor: pointer; }
 .policy-template summary::-webkit-details-marker { display: none; }
 .policy-template summary::after { content: "+"; color: var(--accent); font-size: 20px; font-weight: 500; }
 .policy-template[open] summary::after { content: "−"; }
+.field-hint { margin: 0; font-size: 13px; color: var(--invert-muted); }

@@ -16,7 +16,7 @@ AddType font/woff2 .woff2
 </IfModule>
 
 # Chặn mở trực tiếp file cấu hình, file chung và dữ liệu
-<FilesMatch "^(cau-hinh|_chung|_gui-thu)\.php$|\.(jsonl|json|md|py|sh|bak)$">
+<FilesMatch "^(cau-hinh|_chung|_gui-thu|_dong-y)\.php$|\.(jsonl|json|md|py|sh|bak)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/du-lieu(/|$)
