@@ -685,3 +685,8 @@ a, button, .track { cursor: pointer; }
 .policy-item li::marker { color: var(--accent); }
 .policy-item b { color: var(--fg); font-weight: 600; }
 .policy-item ul + p { margin-top: 10px; }
+
+/* Privacy page: items flow down columns (masonry-like) so a long item never leaves a gap beside short ones */
+.policy { display: block; columns: 3 300px; column-gap: clamp(24px, 4vw, 56px); }
+.policy-item { break-inside: avoid; margin-bottom: clamp(28px, 4vw, 48px); }
+.policy-note { column-span: all; }
