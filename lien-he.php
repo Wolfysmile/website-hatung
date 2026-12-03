@@ -48,7 +48,6 @@ $email = $clean('email', 254);
 $phone = $clean('phone', 20);
 $message = $clean('message', 1500);
 $consent = $clean('consent', 10);
-$consentText = $clean('consent_text', 1000);
 $consentVersion = $clean('consent_version', 60);
 $page = $clean('page', 200);
 
@@ -59,9 +58,12 @@ $digits = preg_replace('/\D/', '', $phone);
 if ($phone !== '' && (!preg_match('/^\+?[\d\s().-]+$/', $phone) || strlen($digits) < 9 || strlen($digits) > 15)) {
     reply(422, false, 'Số điện thoại chưa đúng, ví dụ: 0912 345 678.', 'That phone number does not look right.');
 }
-if ($consent !== 'yes' || $consentText === '') {
-    reply(422, false, 'Bạn cần đồng ý với chính sách bảo mật để gửi.', 'Please agree to the privacy notice to send.');
+// Proof of consent: store the server's own sentence for this notice version, never the text the browser sent
+$consents = require __DIR__ . '/_dong-y.php';
+if ($consent !== 'yes' || !is_array($consents) || !isset($consents[$consentVersion])) {
+    reply(422, false, 'Bạn cần đồng ý với chính sách bảo mật để gửi. Hãy tải lại trang rồi thử lại.', 'Please agree to the privacy notice to send. Reload the page and try again.');
 }
+$consentText = $consents[$consentVersion];
 if (!rate_ok('form', (int)$CFG['rate_limit'])) {
     reply(429, false, 'Bạn gửi hơi nhanh. Thử lại sau ít phút nhé.', 'Too many messages. Please try again in a few minutes.');
 }

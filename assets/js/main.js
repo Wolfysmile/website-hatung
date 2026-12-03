@@ -36,7 +36,7 @@
   var PHONE_OK = function (v) { var d = v.replace(/\D/g, ''); return /^\+?[\d\s().-]+$/.test(v) && d.length >= 9 && d.length <= 15; };
   function check(f) {
     var v = f.value.trim(), ok = (v === '' && f.hasAttribute('data-optional')) || (v !== '' && f.checkValidity() && (f.type !== 'email' || EMAIL_RE.test(v)) && (f.type !== 'tel' || PHONE_OK(v)));
-    var err = document.getElementById(f.getAttribute('aria-describedby'));
+    var err = document.getElementById(f.getAttribute('aria-describedby').split(' ').pop());
     f.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (err) err.textContent = ok ? '' : f.getAttribute('data-msg');
     return ok;
   }
