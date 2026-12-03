@@ -137,22 +137,22 @@
 /* fonts-end */
 /* Hà Tùng — personal site
    Layout: one 1200px column, generous white space, big type at the top of each page,
-   neutral stone palette with one bronze accent used sparingly. */
+   deep teal-navy palette with one aqua accent used sparingly. */
 :root {
-  /* Fixed dark theme for every visitor (chosen by Hà Tùng, 2026-12-02); bronze accent kept */
-  --bg: #0c111c;          /* nền chính */
-  --surface: #1a2131;     /* nền phụ */
-  --fg: #f5f3ee;          /* heading */
-  --text: #d3d8e0;        /* nội dung */
-  --muted: #9aa3b2;       /* chữ phụ */
-  --line: #273045;
-  --accent: #c5a572;      /* button / điểm nhấn */
-  --accent-fg: #111827;   /* chữ trên nút vàng đồng */
-  --accent-ink: #d4b886;  /* điểm nhấn dạng chữ nhỏ */
-  --invert-bg: #111827;   /* footer + khối liên hệ */
-  --invert-fg: #f5f3ee;
-  --invert-muted: #a3abb9;
-  --invert-line: #2a3346;
+  /* Fixed dark theme for every visitor; accent = Pantone 2027 Aqua Splash (approx. #84CECF), "Aqua tối" chosen 2026-12-03 */
+  --bg: #0d1b22;          /* nền chính */
+  --surface: #15262e;     /* nền phụ */
+  --fg: #f2f7f6;          /* heading */
+  --text: #d2dedf;        /* nội dung */
+  --muted: #93a7aa;       /* chữ phụ */
+  --line: #23383f;
+  --accent: #84cecf;      /* button / điểm nhấn (Aqua Splash) */
+  --accent-fg: #0d1b22;   /* chữ trên nút aqua */
+  --accent-ink: #9fdcdc;  /* điểm nhấn dạng chữ nhỏ */
+  --invert-bg: #0a161c;   /* footer + khối liên hệ */
+  --invert-fg: #f2f7f6;
+  --invert-muted: #9eb2b5;
+  --invert-line: #20343b;
   color-scheme: dark;
 
   --font: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -482,12 +482,12 @@ a, button, .track { cursor: pointer; }
 .zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .zoom img { height: clamp(180px, 24vw, 300px); width: auto; display: block; background: var(--surface); transition: transform .4s ease; }
 .zoom:hover img { transform: scale(1.03); }
-.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; color: #f1f0eb; }
-.lightbox::backdrop { background: rgba(14, 14, 13, .88); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; color: #f2f7f6; }
+.lightbox::backdrop { background: rgba(8, 18, 23, .88); }
 .lightbox img { max-width: 100%; max-height: calc(92vh - 72px); width: auto; margin: 0 auto; border-radius: var(--radius); }
 .lb-bar { display: flex; justify-content: center; align-items: center; gap: 12px; padding-top: 14px; }
-.lb-bar button { min-width: 44px; min-height: 44px; border: 1px solid rgba(241,240,235,.35); background: transparent; color: #f1f0eb; border-radius: var(--radius); font: inherit; font-size: 15px; padding: 0 14px; }
-.lb-bar button:hover { border-color: #f1f0eb; }
+.lb-bar button { min-width: 44px; min-height: 44px; border: 1px solid rgba(242,247,246,.35); background: transparent; color: #f2f7f6; border-radius: var(--radius); font: inherit; font-size: 15px; padding: 0 14px; }
+.lb-bar button:hover { border-color: #f2f7f6; }
 .lb-bar span { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
 .clients strong { white-space: nowrap; }
 
@@ -538,7 +538,7 @@ a, button, .track { cursor: pointer; }
 
 /* ---- Palette pass ---- */
 .btn { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-.btn:hover { background: #b8955e; border-color: #b8955e; }
+.btn:hover { background: #a6e0e0; border-color: #a6e0e0; }
 .btn-invert { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .contact h2, .cta-band h2 { color: var(--invert-fg); }
 .site-footer { background: var(--invert-bg); border-top: 0; }
@@ -570,7 +570,7 @@ a, button, .track { cursor: pointer; }
 .lang a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 11px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted); transition: background .2s, color .2s; }
 .lang a:hover { color: var(--fg); }
 .lang a[aria-current="page"] { background: var(--surface); color: var(--fg); }
-.lang .flag { width: 20px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(17,24,39,.12); flex: none; }
+.lang .flag { width: 20px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(10,22,28,.12); flex: none; }
 @media (max-width: 760px) {
   .menu-btn { margin-left: auto; order: 2; }
   .lang { order: 3; }
@@ -597,13 +597,13 @@ a, button, .track { cursor: pointer; }
 @media (min-width: 761px) and (max-width: 1080px) { .nav { gap: 22px; } .brand span { display: none; } }
 
 /* Music covers: square at rest, turn into a spinning record while playing */
-.disc { position: relative; overflow: hidden; border-radius: var(--radius); background: #111827; transition: border-radius .6s cubic-bezier(.4,0,.2,1), box-shadow .6s; }
+.disc { position: relative; overflow: hidden; border-radius: var(--radius); background: #0a161c; transition: border-radius .6s cubic-bezier(.4,0,.2,1), box-shadow .6s; }
 .disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity .6s; pointer-events: none;
   background: repeating-radial-gradient(circle at center, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.16) 2px 3px), radial-gradient(circle at center, transparent 0 30%, rgba(0,0,0,.18) 31% 100%); }
 .disc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9%; height: 9%; transform: translate(-50%, -50%); border-radius: 50%;
-  background: var(--bg); box-shadow: 0 0 0 3px rgba(17,24,39,.55); opacity: 0; transition: opacity .6s; }
-.music-player.is-playing .cover.disc, .tracks.is-playing .track.is-active .disc { border-radius: 50%; box-shadow: 0 18px 40px -18px rgba(17,24,39,.55); }
+  background: var(--bg); box-shadow: 0 0 0 3px rgba(10,22,28,.55); opacity: 0; transition: opacity .6s; }
+.music-player.is-playing .cover.disc, .tracks.is-playing .track.is-active .disc { border-radius: 50%; box-shadow: 0 18px 40px -18px rgba(10,22,28,.55); }
 @media (prefers-reduced-motion: no-preference) {
   .music-player.is-playing .cover.disc, .tracks.is-playing .track.is-active .disc { animation: disc-spin 7s linear infinite !important; }
 }
@@ -619,10 +619,10 @@ a, button, .track { cursor: pointer; }
 /* Videos (TikTok player loads on click) */
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: clamp(20px, 3vw, 32px); }
 .vcard { margin: 0; }
-.vplay, .vcard iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius); background: #111827; overflow: hidden; }
+.vplay, .vcard iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius); background: #0a161c; overflow: hidden; }
 .vplay { position: relative; padding: 0; cursor: pointer; }
 .vplay img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.4,0,.2,1); }
-.vplay svg { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; padding: 18px 16px 18px 20px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent); color: var(--accent-fg); box-shadow: 0 10px 30px -10px rgba(17,24,39,.6); transition: transform .3s; }
+.vplay svg { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; padding: 18px 16px 18px 20px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent); color: var(--accent-fg); box-shadow: 0 10px 30px -10px rgba(10,22,28,.6); transition: transform .3s; }
 .vplay:hover img { transform: scale(1.03); }
 .vplay:hover svg { transform: translate(-50%, -50%) scale(1.08); }
 .vplay:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -636,7 +636,7 @@ a, button, .track { cursor: pointer; }
 /* Video zoom player */
 .vmodal-lock, .vmodal-lock body { overflow: hidden; }
 .vmodal { position: fixed; inset: 0; z-index: 1000; }
-.vmodal-bg { position: absolute; inset: 0; background: rgba(17, 24, 39, .92); opacity: 0; transition: opacity .5s ease; }
+.vmodal-bg { position: absolute; inset: 0; background: rgba(10, 22, 28, .92); opacity: 0; transition: opacity .5s ease; }
 .vmodal.is-open .vmodal-bg { opacity: 1; }
 .vstage { position: fixed; overflow: hidden; border-radius: var(--radius); background: #000; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);
   transform-origin: 0 0; will-change: transform;
@@ -652,13 +652,13 @@ a, button, .track { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .vmodal-bg, .vstage, .vstage iframe, .vclose { transition: none; } }
 .vstage video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; opacity: 0; transition: opacity .3s ease; }
 .vstage.is-loaded video { opacity: 1; }
-.vfallback { position: absolute; inset: 0; display: grid; place-content: center; gap: 18px; padding: 24px; text-align: center; background: rgba(17,24,39,.82); color: #fff; }
+.vfallback { position: absolute; inset: 0; display: grid; place-content: center; gap: 18px; padding: 24px; text-align: center; background: rgba(10,22,28,.82); color: #fff; }
 
 /* Slideshow pause / play (WCAG 2.2.2): small round button on the photo's corner */
 .slideshow { position: relative; }
 .s-toggle { position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; display: grid; place-items: center; }
-.s-toggle::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(245,243,238,.35); background: rgba(12,17,28,.55); transition: border-color .2s, background .2s; }
-.s-toggle:hover::before { border-color: var(--fg); background: rgba(12,17,28,.75); }
+.s-toggle::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(242,247,246,.35); background: rgba(13,27,34,.55); transition: border-color .2s, background .2s; }
+.s-toggle:hover::before { border-color: var(--fg); background: rgba(13,27,34,.75); }
 .s-toggle svg { position: relative; width: 14px; height: 14px; }
 .s-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 50%; }
 .slides-view img { -webkit-user-drag: none; user-select: none; }
