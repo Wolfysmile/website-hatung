@@ -11,7 +11,7 @@
 <meta property="og:description" content="Hà Tùng turns ideas into products with real value: brand, content, technology and music.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=905630a3">
 </head>
 <body>
 <a class="skip" href="#noi-dung">Skip to content</a>
@@ -103,16 +103,16 @@
       </div>
     </div>
     <form class="form" id="contact-form" data-email="contact@hatung.id.vn" action="../lien-he.php" method="post">
-      <input type="hidden" name="consent_text" value="I have read the Privacy notice and agree that Hà Tùng may collect and use my name, email, phone number (if given) and message only to reply and discuss my project. I can view, correct or delete my data or withdraw consent at any time.">
-      <input type="hidden" name="consent_version" value="Privacy notice 2026-12-02, v3">
+      <input type="hidden" name="consent_text" value="I have read the Privacy notice and agree that Hà Tùng may collect and use my name, email, phone number (if given) and message, plus the time sent, my IP address and browser (kept as proof of consent and to block spam), only to reply and discuss my project. I can view, correct, delete, restrict or object to the use of my data, or withdraw consent, at any time, along with the other rights in the notice.">
+      <input type="hidden" name="consent_version" value="Privacy notice 2026-12-03, v4">
       <input type="hidden" name="lang" value="vi">
       <input type="hidden" name="page" value="">
       <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" maxlength="100" aria-describedby="cf-name-err" data-msg="Please enter your name." required><p class="field-error" id="cf-name-err"></p></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cf-email-err" data-msg="That email doesn't look right, e.g. name@gmail.com." required><p class="field-error" id="cf-email-err"></p></div>
       <div class="field"><label for="cf-phone">Phone (optional)</label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="cf-phone-err" data-msg="That phone number doesn't look right, e.g. +84 912 345 678." data-optional><p class="field-error" id="cf-phone-err"></p></div>
-      <div class="field"><label for="cf-msg">What do you need?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-err" data-msg="Write a few lines about your project." required></textarea><p class="field-error" id="cf-msg-err"></p></div>
-      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Please agree so I can use these details to reply." required><span>I have read the <a href="bao-mat.html">Privacy notice</a> and agree that Hà Tùng may collect and use my name, email, phone number (if given) and message only to reply and discuss my project. I can view, correct or delete my data or withdraw consent at any time.</span></label><p class="field-error" id="cf-consent-err"></p></div>
+      <div class="field"><label for="cf-msg">What do you need?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-hint cf-msg-err" data-msg="Write a few lines about your project." required></textarea><p class="field-hint" id="cf-msg-hint">Please do not send ID numbers, bank details or health information.</p><p class="field-error" id="cf-msg-err"></p></div>
+      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Please agree so I can use these details to reply." required><span>I have read the <a href="bao-mat.html">Privacy notice</a> and agree that Hà Tùng may collect and use my name, email, phone number (if given) and message, plus the time sent, my IP address and browser (kept as proof of consent and to block spam), only to reply and discuss my project. I can view, correct, delete, restrict or object to the use of my data, or withdraw consent, at any time, along with the other rights in the notice.</span></label><p class="field-error" id="cf-consent-err"></p></div>
       <button class="btn btn-invert" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
       <p class="form-note" id="cf-note" aria-live="polite"></p>
     </form>
@@ -125,6 +125,6 @@
     <a href="bao-mat.html">Privacy notice</a>
   </div>
 </footer>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js?v=c186c68c"></script>
 </body>
 </html>

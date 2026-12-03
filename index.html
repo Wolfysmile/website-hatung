@@ -11,7 +11,7 @@
 <meta property="og:description" content="Hà Tùng biến ý tưởng thành sản phẩm có giá trị thực tiễn: thương hiệu, nội dung, công nghệ và âm nhạc.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=905630a3">
 </head>
 <body>
 <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
@@ -103,16 +103,16 @@
       </div>
     </div>
     <form class="form" id="contact-form" data-email="contact@hatung.id.vn" action="lien-he.php" method="post">
-      <input type="hidden" name="consent_text" value="Tôi đã đọc Chính sách bảo mật và đồng ý để Hà Tùng thu thập, sử dụng họ tên, email, số điện thoại (nếu có) và lời nhắn của tôi chỉ để phản hồi, trao đổi về dự án. Tôi có thể xem, sửa, xóa dữ liệu hoặc rút lại đồng ý bất cứ lúc nào.">
-      <input type="hidden" name="consent_version" value="Chính sách 02/12/2026, bản 3">
+      <input type="hidden" name="consent_text" value="Tôi đã đọc Chính sách bảo mật và đồng ý để Hà Tùng thu thập, sử dụng họ tên, email, số điện thoại (nếu có), lời nhắn của tôi, cùng thời điểm gửi, địa chỉ IP và trình duyệt (để lưu bằng chứng đồng ý, chống spam), chỉ để phản hồi, trao đổi về dự án. Tôi có thể xem, sửa, xóa, hạn chế, phản đối việc xử lý hoặc rút lại đồng ý bất cứ lúc nào, cùng các quyền khác nêu trong Chính sách.">
+      <input type="hidden" name="consent_version" value="Chính sách 03/12/2026, bản 4">
       <input type="hidden" name="lang" value="vi">
       <input type="hidden" name="page" value="">
       <p class="hp" aria-hidden="true"><label>Bỏ trống ô này <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="cf-name">Tên của bạn</label><input id="cf-name" name="name" autocomplete="name" maxlength="100" aria-describedby="cf-name-err" data-msg="Vui lòng nhập tên của bạn." required><p class="field-error" id="cf-name-err"></p></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="cf-email-err" data-msg="Email chưa đúng, ví dụ: ten@gmail.com." required><p class="field-error" id="cf-email-err"></p></div>
       <div class="field"><label for="cf-phone">Số điện thoại (không bắt buộc)</label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="cf-phone-err" data-msg="Số điện thoại chưa đúng, ví dụ: 0912 345 678." data-optional><p class="field-error" id="cf-phone-err"></p></div>
-      <div class="field"><label for="cf-msg">Bạn đang cần gì?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-err" data-msg="Hãy viết vài dòng về dự án của bạn." required></textarea><p class="field-error" id="cf-msg-err"></p></div>
-      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Bạn cần đồng ý để tôi dùng thông tin này trả lời bạn." required><span>Tôi đã đọc <a href="bao-mat.html">Chính sách bảo mật</a> và đồng ý để Hà Tùng thu thập, sử dụng họ tên, email, số điện thoại (nếu có) và lời nhắn của tôi chỉ để phản hồi, trao đổi về dự án. Tôi có thể xem, sửa, xóa dữ liệu hoặc rút lại đồng ý bất cứ lúc nào.</span></label><p class="field-error" id="cf-consent-err"></p></div>
+      <div class="field"><label for="cf-msg">Bạn đang cần gì?</label><textarea id="cf-msg" name="message" rows="4" maxlength="1500" aria-describedby="cf-msg-hint cf-msg-err" data-msg="Hãy viết vài dòng về dự án của bạn." required></textarea><p class="field-hint" id="cf-msg-hint">Xin đừng gửi số CCCD, tài khoản ngân hàng hay thông tin sức khỏe.</p><p class="field-error" id="cf-msg-err"></p></div>
+      <div class="field field-check"><label class="check" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" value="yes" aria-describedby="cf-consent-err" data-msg="Bạn cần đồng ý để tôi dùng thông tin này trả lời bạn." required><span>Tôi đã đọc <a href="bao-mat.html">Chính sách bảo mật</a> và đồng ý để Hà Tùng thu thập, sử dụng họ tên, email, số điện thoại (nếu có), lời nhắn của tôi, cùng thời điểm gửi, địa chỉ IP và trình duyệt (để lưu bằng chứng đồng ý, chống spam), chỉ để phản hồi, trao đổi về dự án. Tôi có thể xem, sửa, xóa, hạn chế, phản đối việc xử lý hoặc rút lại đồng ý bất cứ lúc nào, cùng các quyền khác nêu trong Chính sách.</span></label><p class="field-error" id="cf-consent-err"></p></div>
       <button class="btn btn-invert" type="submit">Gửi lời nhắn <span class="arrow" aria-hidden="true">→</span></button>
       <p class="form-note" id="cf-note" aria-live="polite"></p>
     </form>
@@ -125,6 +125,6 @@
     <a href="bao-mat.html">Chính sách bảo mật</a>
   </div>
 </footer>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=c186c68c"></script>
 </body>
 </html>
